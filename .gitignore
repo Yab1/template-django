@@ -103,6 +103,7 @@ celerybeat.pid
 
 # Environments
 .env
+.secrets.yml
 .venv
 env/
 venv/
