@@ -1,0 +1,93 @@
+# GCP VM runtime. Image from Artifact Registry (Cloud Build trigger).
+# Copy to /opt/django-template/apps/django-template on the VM.
+
+name: django-template
+
+services:
+  api:
+    image: ${IMAGE:-me-central1-docker.pkg.dev/example-project/apps/django-template:latest}
+    container_name: django_template_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - django_template_app
+      - django_template_data
+
+  worker:
+    image: ${IMAGE:-me-central1-docker.pkg.dev/example-project/apps/django-template:latest}
+    container_name: django_template_worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    entrypoint: ["./deploy/worker-entrypoint.sh"]
+    command:
+      - celery
+      - -A
+      - config.settings.celery
+      - worker
+      - --loglevel=info
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - django_template_data
+
+  beat:
+    image: ${IMAGE:-me-central1-docker.pkg.dev/example-project/apps/django-template:latest}
+    container_name: django_template_beat
+    restart: unless-stopped
+    env_file:
+      - .env
+    entrypoint: ["./deploy/worker-entrypoint.sh"]
+    command:
+      - celery
+      - -A
+      - config.settings.celery
+      - beat
+      - --loglevel=info
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - django_template_data
+
+  # One-shot schema apply. Not started by `up`.
+  #   docker compose --profile tools run --rm migrate
+  migrate:
+    image: ${IMAGE:-me-central1-docker.pkg.dev/example-project/apps/django-template:latest}
+    container_name: django_template_migrate
+    restart: "no"
+    env_file:
+      - .env
+    entrypoint: ["python", "manage.py"]
+    command: ["migrate", "--noinput"]
+    profiles:
+      - tools
+    networks:
+      - django_template_data
+
+networks:
+  django_template_app:
+    name: django_template_app
+    external: true
+  django_template_data:
+    name: django_template_data
+    external: true

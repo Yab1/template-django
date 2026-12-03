@@ -1,0 +1,33 @@
+# Build API image and push to Artifact Registry.
+# From repo root:
+#   gcloud builds submit --project=example-project --config=deploy/gcp/cloudbuild.yaml .
+#
+# Image: me-central1-docker.pkg.dev/$PROJECT_ID/apps/django-template:<build-id>
+
+substitutions:
+  _REGION: me-central1
+  _REPO: apps
+  _IMAGE: django-template
+
+timeout: 1200s
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env:
+      - DOCKER_BUILDKIT=1
+    args:
+      - build
+      - -f
+      - deploy/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:$BUILD_ID
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:latest
+      - .
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:$BUILD_ID
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:latest
+
+options:
+  logging: CLOUD_LOGGING_ONLY
