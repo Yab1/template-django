@@ -1,0 +1,257 @@
+{
+  "info": {
+    "name": "auth",
+    "description": "Token, current user, and password reset routes under /api/v1/authentication/.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "username",
+      "value": "admin"
+    },
+    {
+      "key": "admin_email",
+      "value": "admin@example.com"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "new_password",
+      "value": "TemplateNext#2026Dev"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "refresh_token",
+      "value": ""
+    },
+    {
+      "key": "reset_uid",
+      "value": ""
+    },
+    {
+      "key": "reset_token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "token",
+      "item": [
+        {
+          "name": "obtain token (username)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const result = pm.response.json().result || {};",
+                  "if (result.access) pm.collectionVariables.set('access_token', result.access);",
+                  "if (result.refresh) pm.collectionVariables.set('refresh_token', result.refresh);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{base_url}}/authentication/token/",
+            "description": "Obtain access and refresh tokens with username and password."
+          },
+          "response": []
+        },
+        {
+          "name": "obtain token (email)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const result = pm.response.json().result || {};",
+                  "if (result.access) pm.collectionVariables.set('access_token', result.access);",
+                  "if (result.refresh) pm.collectionVariables.set('refresh_token', result.refresh);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{base_url}}/authentication/token/",
+            "description": "Obtain access and refresh tokens with email and password."
+          },
+          "response": []
+        },
+        {
+          "name": "refresh token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const result = pm.response.json().result || {};",
+                  "if (result.access) pm.collectionVariables.set('access_token', result.access);",
+                  "if (result.refresh) pm.collectionVariables.set('refresh_token', result.refresh);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}"
+            },
+            "url": "{{base_url}}/authentication/token/refresh/",
+            "description": "Exchange a refresh token for a new access token."
+          },
+          "response": []
+        },
+        {
+          "name": "verify token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{access_token}}\"\n}"
+            },
+            "url": "{{base_url}}/authentication/token/verify/",
+            "description": "Verify that a token is valid."
+          },
+          "response": []
+        },
+        {
+          "name": "blacklist token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}"
+            },
+            "url": "{{base_url}}/authentication/token/blacklist/",
+            "description": "Blacklist a refresh token (logout)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "me",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{access_token}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "get me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/authentication/me/",
+            "description": "Return the authenticated user profile."
+          },
+          "response": []
+        },
+        {
+          "name": "change password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"{{password}}\",\n  \"new_password\": \"{{new_password}}\"\n}"
+            },
+            "url": "{{base_url}}/authentication/me/password/",
+            "description": "Change the authenticated user's password."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "password reset",
+      "item": [
+        {
+          "name": "confirm password reset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uid\": \"{{reset_uid}}\",\n  \"token\": \"{{reset_token}}\",\n  \"new_password\": \"{{new_password}}\"\n}"
+            },
+            "url": "{{base_url}}/authentication/password-reset/confirm/",
+            "description": "Consume a one-time reset token and set a new password. Paste uid and token from the reset link."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

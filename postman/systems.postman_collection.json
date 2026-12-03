@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "systems",
+    "description": "Process probes. These routes sit on the host, outside /api/v1.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "root_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "get live",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{root_url}}/live",
+        "description": "Process is up. Does not check Postgres, Redis, Celery, or MinIO."
+      },
+      "response": []
+    },
+    {
+      "name": "get ready",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{root_url}}/ready",
+        "description": "Database, migrations, and cache. 503 when a required check fails."
+      },
+      "response": []
+    },
+    {
+      "name": "get health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{root_url}}/health",
+        "description": "Ready checks plus Celery broker, MinIO, and flags. 503 only when the ready set is unhealthy."
+      },
+      "response": []
+    }
+  ]
+}

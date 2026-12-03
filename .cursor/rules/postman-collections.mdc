@@ -1,0 +1,88 @@
+---
+description: Naming and conventions for Postman collections in this repo
+globs: postman/**/*.json
+alwaysApply: false
+---
+
+# Postman Collections
+
+Apply when creating or editing files under `postman/`. Add new conventions to this rule as they appear.
+
+## Naming
+
+### Collections
+
+- Name = resource only, **all lowercase**
+- No product/service prefix, no em dashes, no Title Case
+- **Filename** = `{resource}.postman_collection.json` (same resource name, no `django-template-` prefix)
+
+```
+❌ Django Template — Recipes
+❌ Recipes
+❌ django-template-recipes.postman_collection.json
+✅ recipes
+✅ recipes.postman_collection.json
+```
+
+### Folders and requests
+
+- **all lowercase** (spaces OK for readability)
+- Prefer verb + resource; put clarifying context in parentheses
+
+```
+❌ Create Recipe (published)
+✅ create recipe (published)
+✅ get recipe (by uuid)
+```
+
+### Variables
+
+- Always **snake_case**
+- Never camelCase or PascalCase
+
+```
+❌ baseUrl, accessToken, adminEmail, recipeId
+✅ base_url, access_token, admin_email, recipe_id
+```
+
+## Base URLs
+
+- `base_url` = host + `/api/v1` (all versioned API routes)
+- `root_url` = host only (probes: `/live`, `/ready`, `/health`)
+
+```
+base_url = http://localhost:8000/api/v1
+root_url = http://localhost:8000
+
+✅ {{base_url}}/recipes
+✅ {{root_url}}/live
+❌ {{base_url}}/api/v1/recipes
+❌ {{base_url}}/live
+```
+
+## Request payloads — dynamic variables
+
+Prefer Postman dynamic (`{{$random…}}`) vars for sample body fields that are not fixed by business rules.
+
+Keep **static** when value is constrained (roles, enums, known seed credentials, passwords used for later login, flags like `is_active`).
+
+Randomize freely: names, emails, usernames, phones, addresses, free-text titles/content, license-like strings when uniqueness helps.
+
+```json
+{
+  "email": "{{$randomExampleEmail}}",
+  "username": "{{$randomUserName}}",
+  "password": "secret123",
+  "phone_number": "{{$randomPhoneNumber}}",
+  "title": "{{$randomCatchPhrase}}",
+  "body": "{{$randomLoremSentence}}",
+  "status": "draft",
+  "is_active": true
+}
+```
+
+In scripts: `pm.variables.replaceIn('{{$randomFirstName}}')`.
+
+## Living document
+
+Append new Postman conventions here as the team agrees on them.
