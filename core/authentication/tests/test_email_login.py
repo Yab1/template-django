@@ -37,7 +37,7 @@ class TestEmailOrUsernameAuth:
 
     def test_custom_token_obtain_with_email_in_username_field(self, user):
         serializer = CustomTokenObtainPairSerializer(
-            data={"username": "ada.user@example.com", "password": "+Template_password_2026"}
+            data={"username": "ada.user@example.com", "password": "+Template_password_2026"},
         )
         assert serializer.is_valid(), serializer.errors
         data = serializer.validated_data
@@ -49,7 +49,7 @@ class TestEmailOrUsernameAuth:
 
     def test_custom_token_obtain_with_email_field(self, user):
         serializer = CustomTokenObtainPairSerializer(
-            data={"email": "ada.user@example.com", "password": "+Template_password_2026"}
+            data={"email": "ada.user@example.com", "password": "+Template_password_2026"},
         )
         assert serializer.is_valid(), serializer.errors
         data = serializer.validated_data
@@ -57,7 +57,7 @@ class TestEmailOrUsernameAuth:
 
     def test_custom_token_obtain_invalid_password(self, user):
         serializer = CustomTokenObtainPairSerializer(
-            data={"username": "ada.user@example.com", "password": "WrongPassword123!"}
+            data={"username": "ada.user@example.com", "password": "WrongPassword123!"},
         )
         with pytest.raises(AuthenticationFailed):
             serializer.is_valid(raise_exception=True)

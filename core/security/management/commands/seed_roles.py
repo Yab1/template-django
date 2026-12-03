@@ -13,6 +13,6 @@ class Command(BaseCommand):
             count = role.permissions.count()
             protected_flag = " [PROTECTED]" if role.is_protected else ""
             self.stdout.write(
-                self.style.SUCCESS(f"Role '{code}' ({role.name}){protected_flag} synced with {count} permissions.")
+                self.style.SUCCESS(f"Role '{code}' ({role.name}){protected_flag} synced with {count} permissions."),
             )
         self.stdout.write(self.style.SUCCESS("All canonical roles seeded successfully."))

@@ -43,7 +43,7 @@ def check_notification_switches(app_configs: Any = None, **kwargs: Any) -> list[
                 "on any channel, including in-app.",
                 hint="Set NOTIFICATION_DISPATCH_ENABLED=true.",
                 id=CHECK_ID_DISPATCH_ERROR if production else CHECK_ID_DISPATCH,
-            )
+            ),
         )
 
     email_on = getattr(settings, "NOTIFICATION_EMAIL_ENABLED", False) and getattr(settings, "MAIL_ENABLED", True)
@@ -54,7 +54,7 @@ def check_notification_switches(app_configs: Any = None, **kwargs: Any) -> list[
                 "email deliveries, including mandatory security emails, are skipped.",
                 hint="Set NOTIFICATION_EMAIL_ENABLED=true and DJANGO_MAIL_ENABLED=true.",
                 id=CHECK_ID_EMAIL_OFF,
-            )
+            ),
         )
     else:
         problems = []
@@ -68,7 +68,7 @@ def check_notification_switches(app_configs: Any = None, **kwargs: Any) -> list[
                     "Email is on but not configured for delivery: " + "; ".join(problems) + ".",
                     hint="Set DEFAULT_FROM_EMAIL (or NOTIFICATION_EMAIL_FROM) and DJANGO_EMAIL_HOST/PORT/credentials.",
                     id=CHECK_ID_EMAIL_CONFIG,
-                )
+                ),
             )
 
     if not getattr(settings, "NOTIFICATION_SMS_ENABLED", False):
@@ -78,7 +78,7 @@ def check_notification_switches(app_configs: Any = None, **kwargs: Any) -> list[
                 "installment reminders, are skipped.",
                 hint="Set NOTIFICATION_SMS_ENABLED=true and AFRO_MESSAGE_ACCESS_TOKEN.",
                 id=CHECK_ID_SMS_OFF,
-            )
+            ),
         )
     else:
         afro_token = (getattr(settings, "AFRO_MESSAGE_ACCESS_TOKEN", "") or "").strip()
@@ -89,7 +89,7 @@ def check_notification_switches(app_configs: Any = None, **kwargs: Any) -> list[
                     "NOTIFICATION_SMS_ENABLED is on but no SMS provider is configured: SMS deliveries are skipped.",
                     hint="Set AFRO_MESSAGE_ACCESS_TOKEN (and AFRO_MESSAGE_SENDER_NAME / AFRO_MESSAGE_IDENTIFIER_ID).",
                     id=CHECK_ID_SMS_CONFIG,
-                )
+                ),
             )
         if afro_token and not (getattr(settings, "AFRO_MESSAGE_CALLBACK_SECRET", "") or "").strip():
             messages.append(
@@ -99,7 +99,7 @@ def check_notification_switches(app_configs: Any = None, **kwargs: Any) -> list[
                     hint="Set AFRO_MESSAGE_CALLBACK_SECRET, and AFRO_MESSAGE_CALLBACK_URL to "
                     "<api>/api/v1/notifications/providers/afromessage/dlr/?secret=<that secret>.",
                     id=CHECK_ID_REPORT_SECRET,
-                )
+                ),
             )
 
     return messages

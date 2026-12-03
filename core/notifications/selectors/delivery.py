@@ -8,10 +8,7 @@ from core.notifications.models import NotificationDelivery
 
 
 def notification_delivery_list(*, filters: dict[str, Any] | None = None) -> QuerySet[NotificationDelivery]:
-    qs = (
-        NotificationDelivery.objects.filter(deleted_at__isnull=True)
-        .select_related("user", "template")
-    )
+    qs = NotificationDelivery.objects.filter(deleted_at__isnull=True).select_related("user", "template")
     filters = filters or {}
     for field in ("user_id", "external_id", "channel", "status", "category", "event_code", "resource_id"):
         if filters.get(field):

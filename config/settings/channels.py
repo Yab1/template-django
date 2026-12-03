@@ -31,7 +31,7 @@ CHANNEL_LAYERS = {
                     # RedisChannelLayer.brpop_timeout. Client then aborts
                     # BZPOPMIN before Redis returns nil → TimeoutError.
                     "socket_timeout": None,
-                }
+                },
             ],
         },
     },

@@ -74,7 +74,7 @@ class User(VisibleMixin, SoftDeleteMixin, BaseUser, AbstractUser, PermissionsMix
         null=True,
         blank=True,
         help_text=_(
-            "Unique phone number for the account. Empty when none is known: SMS is never sent to a made-up number."
+            "Unique phone number for the account. Empty when none is known: SMS is never sent to a made-up number.",
         ),
     )
 

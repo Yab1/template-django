@@ -29,7 +29,7 @@ def check_security_switches(app_configs: Any = None, **kwargs: Any) -> list[Chec
                     "AUTH_REQUIRED is disabled. All API endpoints default to AllowAny.",
                     hint="Set DJANGO_AUTH_REQUIRED=true in non-test environments.",
                     id=CHECK_ID_AUTH,
-                )
+                ),
             )
         else:
             messages.append(
@@ -37,7 +37,7 @@ def check_security_switches(app_configs: Any = None, **kwargs: Any) -> list[Chec
                     "AUTH_REQUIRED is disabled in a non-test environment! All endpoints default to AllowAny.",
                     hint="Set DJANGO_AUTH_REQUIRED=true.",
                     id=CHECK_ID_AUTH,
-                )
+                ),
             )
 
     permissions_enabled = getattr(settings, "PERMISSIONS_ENABLED", True)
@@ -48,7 +48,7 @@ def check_security_switches(app_configs: Any = None, **kwargs: Any) -> list[Chec
                     "PERMISSIONS_ENABLED is disabled. PolicyPermission checks pass for all authenticated users.",
                     hint="Set DJANGO_PERMISSIONS_ENABLED=true in non-test environments.",
                     id=CHECK_ID_PERMS,
-                )
+                ),
             )
         else:
             messages.append(
@@ -56,7 +56,7 @@ def check_security_switches(app_configs: Any = None, **kwargs: Any) -> list[Chec
                     "PERMISSIONS_ENABLED is disabled in a non-test environment! Permission gates are bypassed.",
                     hint="Set DJANGO_PERMISSIONS_ENABLED=true.",
                     id=CHECK_ID_PERMS,
-                )
+                ),
             )
 
     rate_limit_enabled = getattr(settings, "RATE_LIMIT_ENABLED", False)
@@ -66,7 +66,7 @@ def check_security_switches(app_configs: Any = None, **kwargs: Any) -> list[Chec
                 "RATE_LIMIT_ENABLED is disabled. Authentication and API endpoints are vulnerable to brute-force.",
                 hint="Set DJANGO_RATE_LIMIT_ENABLED=true.",
                 id=CHECK_ID_THROTTLE,
-            )
+            ),
         )
 
     return messages

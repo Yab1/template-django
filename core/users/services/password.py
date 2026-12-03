@@ -17,7 +17,7 @@ _INVALID_TOKEN_MSG = _("The password reset link is invalid or has expired.")
 
 def _password_history_trim(*, user: User, keep: int) -> None:
     keep_ids = list(
-        PasswordHistory.objects.filter(user=user).order_by("-created_at").values_list("id", flat=True)[:keep]
+        PasswordHistory.objects.filter(user=user).order_by("-created_at").values_list("id", flat=True)[:keep],
     )
     if not keep_ids:
         return

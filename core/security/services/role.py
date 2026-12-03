@@ -90,7 +90,7 @@ def role_update(*, role_id: UUID, data: dict[str, Any], actor: User | None = Non
             unheld = newly_added - caller_codes
             if unheld:
                 raise ValidationError({
-                    "permission_codes": f"Cannot grant permissions caller does not hold: {', '.join(sorted(unheld))}."
+                    "permission_codes": f"Cannot grant permissions caller does not hold: {', '.join(sorted(unheld))}.",
                 })
         added_codes = sorted(newly_added)
         removed_codes = sorted(existing_codes - new_codes_set)

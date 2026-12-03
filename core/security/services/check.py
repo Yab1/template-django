@@ -26,11 +26,11 @@ def user_permission_codes(*, user: User) -> frozenset[str]:
             roles__user_links__user=user,
         )
         .values_list("code", flat=True)
-        .distinct()
+        .distinct(),
     )
     try:
         user_roles = set(
-            user.security_role_links.filter(role__deleted_at__isnull=True).values_list("role__code", flat=True)
+            user.security_role_links.filter(role__deleted_at__isnull=True).values_list("role__code", flat=True),
         )
         if user_roles:
             from core.security.services.canonical_roles import CANONICAL_ROLES

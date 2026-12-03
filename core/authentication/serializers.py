@@ -40,7 +40,7 @@ class MeUserOutputSerializer(UserCompactSerializer):
         help_text=(
             "True when the account was provisioned with a temporary password. "
             "Redirect to the set-password page when this is true."
-        )
+        ),
     )
 
     def get_roles(self, obj) -> list[str]:
@@ -118,7 +118,7 @@ class PasswordResetConfirmInputSerializer(_s.Serializer):
 @extend_schema_serializer(component_name="PasswordResetConfirmOutput")
 class PasswordResetConfirmOutputSerializer(_s.Serializer):
     password_set = _s.BooleanField(
-        help_text="True when the new password was accepted and must_change_password was cleared."
+        help_text="True when the new password was accepted and must_change_password was cleared.",
     )
 
 

@@ -24,7 +24,7 @@ def notification_failure_report(*, now: datetime | None = None) -> int:
     now = now or timezone.now()
     live = NotificationDelivery.objects.filter(deleted_at__isnull=True)
     failed = live.filter(
-        status__in=[STATUS_FAILED, STATUS_UNDELIVERED], updated_at__gte=now - timedelta(days=1)
+        status__in=[STATUS_FAILED, STATUS_UNDELIVERED], updated_at__gte=now - timedelta(days=1),
     ).count()
     manual = live.filter(channel=CHANNEL_MANUAL, status=STATUS_PENDING).count()
     if not failed and not manual:

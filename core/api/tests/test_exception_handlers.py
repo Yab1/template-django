@@ -34,7 +34,7 @@ class TestFormatValidationMessage:
         errors = {
             "applicant": {
                 "first_name": ["This field is required."],
-            }
+            },
         }
         assert _format_validation_message(errors) == "Applicant: First name: This field is required."
 

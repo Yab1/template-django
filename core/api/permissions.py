@@ -39,7 +39,7 @@ class MustChangePasswordPermission(BasePermission):
                 detail={
                     "detail": "You must set a new password before accessing this resource.",
                     "code": "password_reset_required",
-                }
+                },
             )
 
         return True

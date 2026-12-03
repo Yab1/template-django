@@ -61,5 +61,5 @@ class UserFilter(CreatedUpdatedFilterSetMixin, django_filters.FilterSet):
             return queryset
         q = str(value).strip()
         return queryset.filter(
-            Q(email__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q) | Q(username__icontains=q)
+            Q(email__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q) | Q(username__icontains=q),
         ).distinct()

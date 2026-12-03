@@ -54,13 +54,11 @@ class TestPrivilegeEscalationPrevention:
         role.permissions.values_list.return_value = ["users:user:approve", "users:user:list"]
 
         with patch(
-            "core.security.services.user_role.user_permission_codes", return_value=frozenset(["users:user:list"])
+            "core.security.services.user_role.user_permission_codes", return_value=frozenset(["users:user:list"]),
         ):
             with pytest.raises(ValidationError) as exc_info:
                 _user_role_assign(user=user, role=role, assigned_by=actor)
-            assert "Cannot assign role with permissions caller does not hold: users:user:approve" in str(
-                exc_info.value
-            )
+            assert "Cannot assign role with permissions caller does not hold: users:user:approve" in str(exc_info.value)
 
     def test_caller_cannot_add_unheld_permissions_to_role(self):
         actor = MagicMock(is_superuser=False)
@@ -69,7 +67,7 @@ class TestPrivilegeEscalationPrevention:
 
         with patch("core.security.services.role.role_get", return_value=role):
             with patch(
-                "core.security.services.role.user_permission_codes", return_value=frozenset(["users:user:list"])
+                "core.security.services.role.user_permission_codes", return_value=frozenset(["users:user:list"]),
             ):
                 with pytest.raises(ValidationError) as exc_info:
                     _role_update(
@@ -90,9 +88,7 @@ class TestPrivilegeEscalationPrevention:
                     permission_codes=["users:user:approve"],
                     actor=actor,
                 )
-            assert "Cannot create role with permissions caller does not hold: users:user:approve" in str(
-                exc_info.value
-            )
+            assert "Cannot create role with permissions caller does not hold: users:user:approve" in str(exc_info.value)
 
 
 @pytest.mark.unit

@@ -57,7 +57,7 @@ class PasswordComplexityValidator:
         return _(
             "Your password must be at most %(max)d characters, must not contain whitespace, "
             "and must include an uppercase letter, a lowercase letter, a digit, "
-            "and a punctuation or symbol character."
+            "and a punctuation or symbol character.",
         ) % {"max": self.max_length}
 
 
@@ -119,7 +119,7 @@ class PwnedPasswordValidator:
                 raise ValidationError(
                     _(
                         "This password has appeared in a data breach %(count)s time(s). "
-                        "Please choose a different password."
+                        "Please choose a different password.",
                     ),
                     code="password_pwned",
                     params={"count": count},

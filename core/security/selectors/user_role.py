@@ -31,7 +31,7 @@ def users_with_permission(*, action: str) -> QuerySet[User]:
             | Q(
                 security_role_links__role__deleted_at__isnull=True,
                 security_role_links__role__permissions__code__in=codes,
-            )
+            ),
         )
         .distinct()
     )

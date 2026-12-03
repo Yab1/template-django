@@ -90,7 +90,7 @@ def _legal_notice_fallback(row: NotificationDelivery) -> None:
     if siblings.filter(
         Q(channel__in=[CHANNEL_SMS, CHANNEL_EMAIL], status__in=[STATUS_SENT, STATUS_DELIVERED])
         | Q(status__in=[STATUS_PENDING, STATUS_SENDING])
-        | Q(channel=CHANNEL_MANUAL)
+        | Q(channel=CHANNEL_MANUAL),
     ).exists():
         return
     NotificationDelivery.objects.get_or_create(
@@ -142,9 +142,9 @@ def _claim_batch(*, size: int) -> list[NotificationDelivery]:
             .filter(
                 Q(status=STATUS_PENDING, next_attempt_at__lte=now)
                 | Q(status=STATUS_SENDING, locked_until__lt=now)
-                | Q(status=STATUS_SENDING, locked_until__isnull=True, updated_at__lt=now - lock)
+                | Q(status=STATUS_SENDING, locked_until__isnull=True, updated_at__lt=now - lock),
             )
-            .order_by("next_attempt_at", "created_at")[:size]
+            .order_by("next_attempt_at", "created_at")[:size],
         )
         for row in rows:
             if row.status == STATUS_SENDING:

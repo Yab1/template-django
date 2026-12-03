@@ -28,7 +28,7 @@ def user_role_assign(*, user: User, role: Role, assigned_by: User | None = None)
         unheld = role_codes - caller_codes
         if unheld:
             raise ValidationError({
-                "role_id": f"Cannot assign role with permissions caller does not hold: {', '.join(sorted(unheld))}."
+                "role_id": f"Cannot assign role with permissions caller does not hold: {', '.join(sorted(unheld))}.",
             })
 
     link, created = UserRole.objects.get_or_create(
