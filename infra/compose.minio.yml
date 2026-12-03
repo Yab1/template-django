@@ -1,6 +1,6 @@
 services:
   minio:
-    image: minio/minio:${MINIO_IMAGE_TAG:-latest}
+    image: pgsty/silo:${MINIO_IMAGE_TAG:-RELEASE.2026-11-12T00-00-00Z}
     container_name: django_template_minio
     restart: unless-stopped
     env_file:
