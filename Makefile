@@ -1,109 +1,69 @@
-# Clean up migration files
-.PHONY: clean-migrations
-clean-migrations:
-	@echo "Cleaning up migration files..."
-	@find core -path "*/migrations/*.py" -not -name "__init__.py" -delete
-	@find core -path "*/migrations/*.pyc" -delete
+# ==============================================================================
+# Project Setup
+# ==============================================================================
 
-# Collect static files
-.PHONY: collectstatic
-collectstatic:
-	@echo "Collecting static files..."
-	@python manage.py collectstatic --noinput
+PROJECT_NAME := django_template
+PYTHON       := uv run python
+_APP_PORT_FROM_ENV := $(shell sed -n 's/^DJANGO_APP_PORT=//p' .env 2>/dev/null | tr -d '"[:space:]' | head -n1)
+DJANGO_APP_PORT ?= $(if $(_APP_PORT_FROM_ENV),$(_APP_PORT_FROM_ENV),8000)
+MANAGE       := $(PYTHON) manage.py
+COLOR_RESET  := \033[0m
+COLOR_BLUE   := \033[1;34m
+COLOR_GREEN  := \033[1;32m
+COLOR_YELLOW := \033[1;33m
 
-# Flush the database (removes all data and resets it)
-.PHONY: flush
-flush: 
-	@echo "Flushing the database..."
-	@python manage.py flush
+define title
+	@echo "$(COLOR_BLUE)==>$(COLOR_RESET) $(1)"
+endef
 
-# Generate API schema
-.PHONY: generate-schema
-generate-schema:
-	@echo "Generating API schema..."
-	@python manage.py spectacular --color --file schema.yml
+define ok
+	@echo "$(COLOR_GREEN)✔$(COLOR_RESET) $(1)"
+endef
 
-# Install all dependencies (production and development)
-.PHONY: install-all-requirements
-install-all-requirements:
-	@echo "Installing all dependencies (production and development)..."
-	@pip install -r requirements/base.txt -r requirements/local.txt
+.PHONY: help
+help:
+	@echo ""
+	@echo "$(COLOR_YELLOW)Available commands:$(COLOR_RESET)"
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
+	awk 'BEGIN {FS = ":.*?## "}; {printf "  $(COLOR_GREEN)%-25s$(COLOR_RESET) %s\n", $$1, $$2}'
+	@echo ""
 
-# Install and configure pre-commit hooks
-.PHONY: install-pre-commit
-install-pre-commit:
-	@echo "Installing and configuring pre-commit hooks..."
-	@pre-commit uninstall
-	@pre-commit install
+.PHONY: install precommit update
 
-# Install production dependencies
-.PHONY: install-production-requirements
-install-production-requirements:
-	@echo "Installing production dependencies..."
-	@pip install -r requirements/base.txt
+install: ## Install dependencies with uv
+	$(call title,Installing dependencies with uv)
+	@bash ./scripts/install.sh
+	$(call ok,Dependencies installed)
 
-# Run linters
-.PHONY: lint
-lint:
-	@echo "Running linters..."
-	@pre-commit run --all-files
+precommit: install-hooks ## Install pre-commit hooks
+	$(call title,Setting up pre-commit)
+	uv run --extra dev pre-commit install-hooks
+	$(call ok,Pre-commit hooks installed)
 
-# Create migration files
-.PHONY: migrations
-migrations:
-	@echo "Creating migration files..."
-	@python manage.py makemigrations
+update: install migrate precommit ## Install, migrate, and install hooks
+	$(call ok,Project updated)
 
-# Apply migrations
-.PHONY: migrate
-migrate:
-	@echo "Applying migrations..."
-	@python manage.py migrate
+include makefiles/Makefile.git.mk
+include makefiles/Makefile.django.mk
+include makefiles/Makefile.dev.mk
+include makefiles/Makefile.celery.mk
+include makefiles/Makefile.misc.mk
+include makefiles/Makefile.testing.mk
+include deploy/Makefile
 
-# Run makemigrations and migrate in sequence
-.PHONY: makemigrate
-makemigrate:
-	@echo "Running makemigrations and migrate..."
-	@python manage.py makemigrations
-	@python manage.py migrate
+.PHONY: infra-up infra-up-core infra-up-scanning infra-down deploy-seed
 
-# Run the development server
-.PHONY: run-server
-run-server:
-	@echo "Running the development server..."
-	@python manage.py runserver 8000
+infra-up-core: ## Start Postgres, Redis, and RabbitMQ
+	@$(MAKE) -C infra up-core
 
-# Open the Django shell
-.PHONY: shell
-shell:
-	@echo "Opening the Django shell..."
-	@python manage.py shell
+infra-up: ## Start Postgres, Redis, RabbitMQ, Mailpit, and MinIO
+	@$(MAKE) -C infra up
 
-# Create a superuser
-.PHONY: superuser
-superuser:
-	@echo "Creating a superuser..."
-	@python manage.py createsuperuser
+infra-up-scanning: ## Start infra plus ClamAV
+	@$(MAKE) -C infra up-scanning
 
-# Update project (install dependencies, apply migrations, install pre-commit hooks)
-.PHONY: update
-update: install-all-requirements migrate install-pre-commit
-	@echo "Updating project..."
+infra-down: ## Stop infra
+	@$(MAKE) -C infra down
 
-# Run celery worker
-.PHONY: run-celery
-run-celery:
-	@echo "Running celery worker..."
-	@celery -A config.settings.celery worker --loglevel=info --pool=solo
-
-# Run celery beat
-.PHONY: run-celery-beat
-run-celery-beat:
-	@echo "Running celery beat..."
-	@celery -A config.settings.celery beat --loglevel=info
-
-# Run celery worker and beat together
-.PHONY: run-celery-all
-run-celery-all:
-	@echo "Running celery worker and beat..."
-	@celery -A config.settings.celery worker --loglevel=info --pool=solo --beat
+deploy-seed: ## Run load_superusers, seed_roles, and notification templates
+	@$(MAKE) -C . -f deploy/Makefile seed
