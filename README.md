@@ -4,63 +4,56 @@ This repository serves as a template for quickly setting up Django applications.
 
 ## Features
 
-- **Docker Compose**: Easily manage your PostgreSQL database with Docker.
-- **Authentication**: Pre-configured authentication setup for secure user management.
-- **Django REST Framework**: Build powerful APIs with ease.
-- **DRF Spectacular**: Automatically generate OpenAPI schema for your APIs.
-- **Django Guardian**: Implement object-level permissions.
-- **Django Easy Audit**: Track changes in your models with audit logging.
-- **Inspired by Hacksoft Django Style Guide**: Follow best practices and coding standards.
+- **Settings from env**: `config/django/base.py` imports `config/settings/*`. Copy `.env.example` to `.env`. `DJANGO_*` for Django, integration names left as-is (`RABBITMQ_*`, `MINIO_*`, `SENTRY_DSN`, `CLAMAV_*`).
+- **PostgreSQL, Redis, RabbitMQ**: cache on Redis DB `/1`, Channels on `/2`, Celery broker from `RABBITMQ_*` (or `CELERY_BROKER_URL`), results in the database.
+- **JWT auth**: email or username login, refresh rotation, token blacklist, password history, complexity, and Have I Been Pwned check.
+- **Permission catalog**: `core.security` codes on views (`authorization_action`). Roles are data. `DJANGO_PERMISSIONS_ENABLED` turns the catalog check on or off.
+- **API envelope**: views return the inner payload. `EnvelopeJSONRenderer` wraps 2xx. OpenAPI via drf-spectacular at `/docs/`, `/schema/`, `/redoc/` (admin session).
+- **Health**: `GET /live/`, `GET /ready/`, `GET /health/` outside `/api/v1/`.
+- **Files**: upload slots (`resource` + `field`), storage driver `local` | `minio` | `s3` | `gcs`, optional ClamAV.
+- **Notifications**: inbox, email, in-app websocket, templates, preferences. SMS, push, and Telegram stay off until their env vars are set.
+- **Cookbook specimen**: `core.cookbook` shows the service / selector / API split. `DJANGO_COOKBOOK_ENABLED` hides routes and admin in production.
+- **Idempotency and response cache**: `@idempotent` and `@cache_api_response` in `core.api`.
+
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/) installed on your machine.
-- Python 3.12+ (for local development).
+- [Docker](https://docs.docker.com/get-docker/) and Docker Compose.
+- [uv](https://docs.astral.sh/uv/) and Python 3.12+.
 
-### Setup
+### Local setup
 
-1. **Clone the repository:**
-    ```bash
-    git clone https://github.com/yourusername/django-app-template.git
-    cd django-app-template
-    ```
-2. **Create a logs directory:**
-    ```bash
-    mkdir logs
-    ```
-3. **Install Python dependencies:**
-    ```bash
-    make install-all-requirements
-    ```
-4. **Copy the environment file:**
-    ```bash
-    cp .env.example .env
-    ```
-5. **Start the Docker containers:**
-    ```bash
-    docker-compose up -d
-    ```
-6. **Run migrations:**
-    ```bash
-    make migrate
-    ```
-7. **Create a superuser (optional):**
-    ```bash
-    make superuser
-    ```
-8. **Access the development server:**
-   Visit `http://localhost:8000` in your web browser.
+```bash
+cp .env.example .env
+cp infra/.env.example infra/.env
+make infra-up
+make install
+make makemigrate
+make run
+```
+
+API: `http://localhost:8000/api/v1/`. Probes: `/live/`, `/ready/`, `/health/`. Docs: `/docs/` (admin session).
+
+`make dev` runs the web process, the Celery worker, and beat together.
+
+### Deploy
+
+Infra and the app image are separate. See `infra/README.md` and `deploy/README.md`.
+
+```bash
+make infra-up
+# write deploy/.env (hostnames postgres, redis, rabbitmq, minio)
+make deploy
+make deploy-seed
+```
 
 ## Usage
 
 - Use the Django admin interface for managing users and models.
-- Access your API endpoints via the `/api/` path.
-- Generate the API schema with:
-    ```bash
-    make generate-schema
-    ```
+- Access the API at `/api/v1/`. Probes: `/live/`, `/ready/`, `/health/`. Docs: `/docs/` (admin session).
+- Generate the API schema with `make schema`.
 
 ## Contributing
 
