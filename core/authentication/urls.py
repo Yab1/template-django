@@ -1,12 +1,23 @@
 from django.urls import path
-from django.urls.resolvers import URLPattern
 
-from .apis import LoginApi, LogoutApi, MeApi
+from .apis import (
+    CurrentUserPasswordChangeApi,
+    MeApi,
+    PasswordResetConfirmApi,
+    TokenBlacklistApi,
+    TokenObtainPairApi,
+    TokenRefreshApi,
+    TokenVerifyApi,
+)
 
 app_name = "authentication"
 
-urlpatterns: list[URLPattern] = [
-    path("login/", LoginApi.as_view(), name="auth-login"),
-    path("logout/", LogoutApi.as_view(), name="auth-logout"),
-    path("me/", MeApi.as_view(), name="user-details"),
+urlpatterns = [
+    path("me/", MeApi.as_view(), name="me"),
+    path("me/password/", CurrentUserPasswordChangeApi.as_view(), name="me_password_change"),
+    path("password-reset/confirm/", PasswordResetConfirmApi.as_view(), name="password_reset_confirm"),
+    path("token/", TokenObtainPairApi.as_view(), name="token_obtain_pair"),
+    path("token/refresh/", TokenRefreshApi.as_view(), name="token_refresh"),
+    path("token/verify/", TokenVerifyApi.as_view(), name="token_verify"),
+    path("token/blacklist/", TokenBlacklistApi.as_view(), name="token_blacklist"),
 ]
