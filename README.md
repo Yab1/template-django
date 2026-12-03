@@ -61,4 +61,6 @@ Feel free to make improvements or add features! Please submit a pull request for
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT. Copyright (c) 2024-2026 yeabsera. See [LICENSE](LICENSE).
+
+The service and selector split is inspired by the [HackSoft Django Styleguide](https://github.com/HackSoftware/Django-Styleguide). This repository is not their project.

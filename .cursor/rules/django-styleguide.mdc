@@ -1,14 +1,11 @@
 ---
-description: HackSoft Django styleguide — services/selectors, thin APIs, models, settings, Celery. Worked example: core.cookbook.
+description: House Django styleguide — services/selectors, thin APIs, models, settings, Celery. Inspired by HackSoft. Worked example: core.cookbook.
 alwaysApply: true
 ---
 
-# Django Styleguide (HackSoft)
+# Django Styleguide
 
-This project follows the **HackSoft Django Styleguide**. Prefer cherry-picking for context, but **must** keep the separation below when writing or changing code.
-
-Full upstream guide: https://github.com/HackSoftware/Django-Styleguide  
-Example project: https://github.com/HackSoftware/Django-Styleguide-Example
+House rules for this template. The service/selector split is inspired by the [HackSoft Django Styleguide](https://github.com/HackSoftware/Django-Styleguide). The layout, names, and extras in this repo are this project's own. Keep the separation below when writing or changing code.
 
 ## Core rule — where logic lives
 
