@@ -25,7 +25,7 @@ class RoleServiceTests:
             name="Cookbook author",
             permission_codes=["cookbook:recipe:create", "cookbook:recipe:list"],
         )
-        assert role.reference_id.startswith("TC-ROL-")
+        assert role.reference_id.startswith("DT-ROL-")
         assert set(role.permissions.values_list("code", flat=True)) == {
             "cookbook:recipe:create",
             "cookbook:recipe:list",

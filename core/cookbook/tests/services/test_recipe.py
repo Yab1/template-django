@@ -38,7 +38,7 @@ class RecipeServiceTests:
         assert recipe.status == Recipe.Status.DRAFT
         assert recipe.created_by_id == owner.id
         assert recipe.updated_by_id == owner.id
-        assert recipe.reference_id.startswith("TC-RCP-")
+        assert recipe.reference_id.startswith("DT-RCP-")
 
     def test_publish_draft(self, django_capture_on_commit_callbacks):
         owner = _user(username="cook_b", email="cook_b@example.com", phone=251911000202)

@@ -101,7 +101,7 @@ exclude = [
 
 [tool.ruff.lint]
 select = ["COM", "DJ", "E", "F", "I", "LOG", "N", "PIE", "Q", "RET", "T10", "T20", "W", "I001"]
-ignore = ["DJ001", "E722"]
+ignore = ["DJ001", "E722", "COM812"]
 fixable = ["ALL"]
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 

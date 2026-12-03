@@ -15,7 +15,7 @@ from core.common.utils.reference_id import generate_reference_id
 
 class ReferenceIdMixin(models.Model):
     """
-    Human-readable reference ID (e.g. TC-USR-A3X9K2).
+    Human-readable reference ID (e.g. DT-USR-A3X9K2).
 
     Set ``reference_id_prefix`` on the concrete model (exactly 3 chars).
     Generated when missing (``clean`` / ``save``).

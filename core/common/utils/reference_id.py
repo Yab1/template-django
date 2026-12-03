@@ -2,7 +2,7 @@
 Generate human-readable reference IDs for models using ReferenceIdMixin.
 
 Format: {platform_prefix}-{model_prefix}-{6 random alphanumeric}
-Example: TC-USR-A3X9K2
+Example: DT-USR-A3X9K2
 """
 
 import secrets

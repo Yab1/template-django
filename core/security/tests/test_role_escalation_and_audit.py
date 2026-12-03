@@ -54,7 +54,8 @@ class TestPrivilegeEscalationPrevention:
         role.permissions.values_list.return_value = ["users:user:approve", "users:user:list"]
 
         with patch(
-            "core.security.services.user_role.user_permission_codes", return_value=frozenset(["users:user:list"]),
+            "core.security.services.user_role.user_permission_codes",
+            return_value=frozenset(["users:user:list"]),
         ):
             with pytest.raises(ValidationError) as exc_info:
                 _user_role_assign(user=user, role=role, assigned_by=actor)
@@ -67,7 +68,8 @@ class TestPrivilegeEscalationPrevention:
 
         with patch("core.security.services.role.role_get", return_value=role):
             with patch(
-                "core.security.services.role.user_permission_codes", return_value=frozenset(["users:user:list"]),
+                "core.security.services.role.user_permission_codes",
+                return_value=frozenset(["users:user:list"]),
             ):
                 with pytest.raises(ValidationError) as exc_info:
                     _role_update(

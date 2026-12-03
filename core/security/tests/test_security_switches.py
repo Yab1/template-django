@@ -88,7 +88,8 @@ class TestProductionSettingsHardening:
     def test_production_disallow_permissions_disabled(self):
         with mock.patch.dict(os.environ, {"DJANGO_SECRET_KEY": "test-key-prod", "DJANGO_PERMISSIONS_ENABLED": "false"}):
             with pytest.raises(
-                ImproperlyConfigured, match="DJANGO_PERMISSIONS_ENABLED cannot be disabled in production",
+                ImproperlyConfigured,
+                match="DJANGO_PERMISSIONS_ENABLED cannot be disabled in production",
             ):
                 import config.django.production as prod
 

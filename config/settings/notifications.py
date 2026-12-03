@@ -85,7 +85,8 @@ EMAIL_HOST_USER: str = env.str("DJANGO_EMAIL_HOST_USER", default=env.str("EMAIL_
 EMAIL_HOST_PASSWORD: str = env.str("DJANGO_EMAIL_HOST_PASSWORD", default=env.str("EMAIL_HOST_PASSWORD", default=""))
 EMAIL_TIMEOUT: int = env.int("DJANGO_EMAIL_TIMEOUT", default=10)
 NOTIFICATION_EMAIL_FROM: str = env.str(
-    "NOTIFICATION_EMAIL_FROM", default=env.str("DEFAULT_FROM_EMAIL", default="noreply@localhost"),
+    "NOTIFICATION_EMAIL_FROM",
+    default=env.str("DEFAULT_FROM_EMAIL", default="noreply@localhost"),
 )
 EMAIL_FROM_NAME: str = env.str("DJANGO_EMAIL_FROM_NAME", default="django-template")
 DEFAULT_FROM_EMAIL: str = env.str(
