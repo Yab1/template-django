@@ -15,7 +15,7 @@
   },
   "item": [
     {
-      "name": "get live",
+      "name": "live",
       "request": {
         "method": "GET",
         "header": [],
@@ -25,7 +25,7 @@
       "response": []
     },
     {
-      "name": "get ready",
+      "name": "ready",
       "request": {
         "method": "GET",
         "header": [],
@@ -35,7 +35,7 @@
       "response": []
     },
     {
-      "name": "get health",
+      "name": "health",
       "request": {
         "method": "GET",
         "header": [],

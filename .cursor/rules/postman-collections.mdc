@@ -27,12 +27,17 @@ Apply when creating or editing files under `postman/`. Add new conventions to th
 ### Folders and requests
 
 - **all lowercase** (spaces OK for readability)
-- Prefer verb + resource; put clarifying context in parentheses
+- Name the resource, or the domain action when the resource alone is ambiguous
+- Do **not** put the HTTP method in the name (`get`, `post`, `put`, `patch`, `delete`). The request already has a method.
+- Put clarifying context in parentheses
 
 ```
+❌ get live
+❌ get recipe (by uuid)
 ❌ Create Recipe (published)
-✅ create recipe (published)
-✅ get recipe (by uuid)
+✅ live
+✅ recipe (by uuid)
+✅ recipe (published)
 ```
 
 ### Variables
